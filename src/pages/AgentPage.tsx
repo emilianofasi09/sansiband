@@ -3,13 +3,12 @@ import {
   celsius,
   clock,
   directionWord,
-  heatLevelLabel,
   integer,
   meters,
   modeLabel,
   percent,
 } from '../lib/format';
-import { nearestObstacle } from '../lib/simulation';
+import { activeZoneDirections, nearestObstacle } from '../lib/simulation';
 import { Icon } from '../components/Icon';
 import { Channels, Toggle } from '../components/ui';
 
@@ -17,6 +16,10 @@ export function AgentPage({ sb }: { sb: SensiBand }) {
   const { state, settings, speech } = sb;
   const latest = sb.latest?.key === 'boot' ? null : sb.latest;
   const nearest = nearestObstacle(state);
+  const activeZones = activeZoneDirections(state.vest.zones);
+  const zoneLabel = activeZones.length
+    ? activeZones.map((direction) => directionWord[direction]).join(' e ')
+    : 'inattive';
   const ttsActive = speech.supported && settings.ttsEnabled && settings.profile !== 'haptic';
 
   return (
@@ -59,8 +62,8 @@ export function AgentPage({ sb }: { sb: SensiBand }) {
             <p className="agent-console__line">
               <span className="agent-console__tag">input</span>
               {modeLabel[state.mode]} · batteria {percent(state.battery.percent)} · ostacolo più
-              vicino {directionWord[nearest.direction]} {meters(nearest.distance)} · pettorina{' '}
-              {heatLevelLabel[state.vest.resolved]}
+              vicino {directionWord[nearest.direction]} {meters(nearest.distance)} · zone termiche{' '}
+              {zoneLabel}
             </p>
             <p className="agent-console__line agent-console__line--out">
               <span className="agent-console__tag agent-console__tag--out">output</span>
@@ -140,7 +143,8 @@ export function AgentPage({ sb }: { sb: SensiBand }) {
             <li>
               <span>Pettorina</span>
               <strong>
-                {heatLevelLabel[state.vest.resolved]} · {celsius(state.vest.temperatureC)}
+                {activeZones.length ? `${zoneLabel} · ` : 'nessuna zona · '}
+                {celsius(state.vest.temperatureC)}
               </strong>
             </li>
             <li>

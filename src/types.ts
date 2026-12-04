@@ -53,12 +53,15 @@ export interface SensorState {
     resolved: Exclude<HeatLevel, 'auto'>;
     temperatureC: number;
     cutoff: boolean;
+    /** Intensità 0–1 delle quattro zone termiche, per direzione del pericolo. */
+    zones: Record<Direction, number>;
   };
   signal: number;
 }
 
 export interface Thresholds {
   minObstacleM: number;
+  thermalTriggerM: number;
   maxShoreM: number;
   minWaterTempC: number;
   vestMaxTempC: number;

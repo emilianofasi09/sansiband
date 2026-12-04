@@ -22,16 +22,20 @@ export const SCENARIOS: Scenario[] = [
   {
     id: 'obstacle-right',
     label: 'Ostacolo a destra a 1,2 m',
-    hint: 'Sensore laterale destro · LED direzionale',
+    hint: 'Sensore destro · zona termica destra',
     icon: 'right',
     tone: 'critical',
     run(state) {
       return {
-        state: { ...state, obstacles: { ...state.obstacles, right: 1.2 } },
+        state: {
+          ...state,
+          obstacles: { ...state.obstacles, right: 1.2 },
+          vest: { ...state.vest, zones: { ...state.vest.zones, right: 0.9 } },
+        },
         alert: {
           key: 'obstacle:right',
           severity: 'critical',
-          text: 'Attenzione: ostacolo a destra a 1,2 metri',
+          text: 'Ostacolo a destra a 1,2 metri: zona termica attiva',
           direction: 'right',
         },
       };
@@ -40,7 +44,7 @@ export const SCENARIOS: Scenario[] = [
   {
     id: 'animal-front',
     label: 'Animale / pericolo davanti',
-    hint: 'Telecamera frontale · fermarsi',
+    hint: 'Telecamera · zona termica davanti',
     icon: 'camera',
     tone: 'critical',
     run(state) {
@@ -55,11 +59,12 @@ export const SCENARIOS: Scenario[] = [
             confidence: 0.94,
             life: 12,
           },
+          vest: { ...state.vest, zones: { ...state.vest.zones, front: 0.9 } },
         },
         alert: {
           key: 'camera:animal',
           severity: 'critical',
-          text: 'Animale rilevato davanti a 2,4 metri: fermati',
+          text: 'Animale davanti a 2,4 metri: fermati, zona termica attiva',
           direction: 'front',
         },
       };
@@ -89,26 +94,23 @@ export const SCENARIOS: Scenario[] = [
     },
   },
   {
-    id: 'cold-water',
-    label: 'Acqua fredda: riscaldamento',
-    hint: 'Sonda termica · pettorina in automatico',
-    icon: 'flame',
-    tone: 'warning',
+    id: 'obstacle-back',
+    label: 'Ostacolo dietro a 1,4 m',
+    hint: 'Sensore posteriore · zona termica dietro',
+    icon: 'back',
+    tone: 'critical',
     run(state) {
       return {
         state: {
           ...state,
-          mode: 'swim',
-          distanceFromShoreM: 38,
-          thermal: { waterTempC: 14.8 },
-          vest: { ...state.vest, temperatureC: 33.2, resolved: 'high', cutoff: false },
+          obstacles: { ...state.obstacles, back: 1.4 },
+          vest: { ...state.vest, zones: { ...state.vest.zones, back: 0.9 } },
         },
-        mode: 'swim',
-        settingsPatch: { vestLevel: 'auto' },
         alert: {
-          key: 'water:cold',
-          severity: 'warning',
-          text: 'Acqua fredda: 14,8 gradi, riscaldamento pettorina attivo',
+          key: 'obstacle:back',
+          severity: 'critical',
+          text: 'Ostacolo dietro a 1,4 metri: zona termica attiva',
+          direction: 'back',
         },
       };
     },

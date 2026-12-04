@@ -4,6 +4,7 @@ export const STORAGE_KEY = 'sensiband.settings.v1';
 
 export const DEFAULT_THRESHOLDS: Thresholds = {
   minObstacleM: 1.5,
+  thermalTriggerM: 2,
   maxShoreM: 75,
   minWaterTempC: 19,
   vestMaxTempC: 38,
@@ -37,6 +38,15 @@ export const THRESHOLD_META: ThresholdMeta[] = [
     step: 0.1,
     unit: 'm',
     hint: 'Sotto questa distanza parte l’avviso immediato sui sensori perimetrali.',
+  },
+  {
+    key: 'thermalTriggerM',
+    label: 'Attivazione zona termica',
+    min: 0.5,
+    max: 5,
+    step: 0.1,
+    unit: 'm',
+    hint: 'Entro questa distanza si scalda solo la zona termica corrispondente alla direzione del pericolo.',
   },
   {
     key: 'maxShoreM',
@@ -83,6 +93,7 @@ export function loadSettings(): Settings {
       mode: isMode(parsed.mode) ? parsed.mode : DEFAULT_SETTINGS.mode,
       thresholds: {
         minObstacleM: Number(thresholds.minObstacleM) || DEFAULT_THRESHOLDS.minObstacleM,
+        thermalTriggerM: Number(thresholds.thermalTriggerM) || DEFAULT_THRESHOLDS.thermalTriggerM,
         maxShoreM: Number(thresholds.maxShoreM) || DEFAULT_THRESHOLDS.maxShoreM,
         minWaterTempC: Number(thresholds.minWaterTempC) || DEFAULT_THRESHOLDS.minWaterTempC,
         vestMaxTempC: Number(thresholds.vestMaxTempC) || DEFAULT_THRESHOLDS.vestMaxTempC,

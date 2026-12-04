@@ -8,6 +8,7 @@ const clamp = (value: number, min: number, max: number): number =>
 const random = (min: number, max: number): number => min + Math.random() * (max - min);
 
 const round1 = (value: number): number => Math.round(value * 10) / 10;
+const round2 = (value: number): number => Math.round(value * 100) / 100;
 
 /** Temperatura target della pettorina per ogni livello (auto escluso). */
 export const HEAT_TARGETS: Record<Exclude<HeatLevel, 'auto'>, number> = {
@@ -30,17 +31,48 @@ export function createInitialState(mode: Mode): SensorState {
     elevationGainM: 0,
     distanceFromShoreM: 24,
     gps: { lat: 44.4949, lng: 11.3426, satellites: 11, accuracyM: 3.4 },
-    vest: { requested: 'auto', resolved: 'medium', temperatureC: 30.4, cutoff: false },
+    vest: {
+      requested: 'auto',
+      resolved: 'off',
+      temperatureC: 22.4,
+      cutoff: false,
+      zones: { front: 0, left: 0, right: 0, back: 0 },
+    },
     signal: 4,
   };
 }
 
-export function resolveHeatLevel(level: HeatLevel, waterTempC: number): Exclude<HeatLevel, 'auto'> {
-  if (level !== 'auto') return level;
-  if (waterTempC <= 17) return 'high';
-  if (waterTempC <= 19.5) return 'medium';
-  if (waterTempC <= 22) return 'low';
-  return 'off';
+export function levelFromIntensity(intensity: number): Exclude<HeatLevel, 'auto'> {
+  if (intensity <= 0.05) return 'off';
+  if (intensity < 0.45) return 'low';
+  if (intensity < 0.8) return 'medium';
+  return 'high';
+}
+
+export function activeZoneDirections(zones: Record<Direction, number>): Direction[] {
+  return DIRECTIONS.filter((direction) => (zones[direction] ?? 0) > 0.15);
+}
+
+/**
+ * Intensità termica per direzione: dipende solo dai pericoli rilevati dai sensori
+ * e dalla telecamera, mai dalla temperatura dell'acqua.
+ */
+export function hazardIntensity(
+  state: SensorState,
+  settings: Settings,
+  direction: Direction,
+): number {
+  const trigger = settings.thresholds.thermalTriggerM;
+  const candidates = [state.obstacles[direction]];
+  if (direction === 'front' && state.camera.kind !== 'none' && state.camera.distance !== null) {
+    candidates.push(state.camera.distance);
+  }
+  const nearest = Math.min(...candidates);
+  let intensity = nearest < trigger ? (trigger - nearest) / Math.max(0.75, trigger - 0.5) : 0;
+  if (direction === 'front' && state.camera.kind !== 'none') {
+    intensity = Math.max(intensity, 0.85);
+  }
+  return clamp(intensity, 0, 1);
 }
 
 export function heatTarget(level: Exclude<HeatLevel, 'auto'>): number {
@@ -73,8 +105,12 @@ export function tick(state: SensorState, settings: Settings): SensorState {
 
   for (const direction of DIRECTIONS) {
     let distance = obstacles[direction];
-    // Un ostacolo vicino si allontana con l'atleta; altrimenti rumore ambientale.
-    distance = distance < 2.2 ? distance + random(0.16, 0.4) : distance + random(-0.26, 0.26);
+    // Un ostacolo ravvicinato resta rilevato per qualche secondo, poi esce dal campo.
+    if (distance < 2.2) {
+      distance += Math.random() < 0.62 ? random(-0.05, 0.05) : random(0.24, 0.38);
+    } else {
+      distance += random(-0.26, 0.26);
+    }
     distance = clamp(distance, 0.7, 9.9);
     if (distance > 3.2 && Math.random() < 0.008) distance = random(1.3, 2.5);
     obstacles[direction] = round1(distance);
@@ -98,7 +134,39 @@ export function tick(state: SensorState, settings: Settings): SensorState {
   const charging = state.battery.magneticLatched && state.battery.percent < 100;
   const batteryPercent = clamp(state.battery.percent + (charging ? 0.08 : -0.006), 0, 100);
 
-  const resolved = resolveHeatLevel(settings.vestLevel, state.thermal.waterTempC);
+  const vestState = { ...state, obstacles, camera };
+  const manualIntensity =
+    settings.vestLevel === 'off'
+      ? 0
+      : settings.vestLevel === 'low'
+        ? 0.35
+        : settings.vestLevel === 'medium'
+          ? 0.65
+          : settings.vestLevel === 'high'
+            ? 0.9
+            : 0;
+
+  const zones: Record<Direction, number> = { ...state.vest.zones };
+  for (const direction of DIRECTIONS) {
+    const targetIntensity =
+      settings.vestLevel === 'auto'
+        ? hazardIntensity(vestState, settings, direction)
+        : manualIntensity;
+    const previous = zones[direction] ?? 0;
+    zones[direction] = round2(
+      clamp(
+        targetIntensity >= previous
+          ? previous + (targetIntensity - previous) * 0.55
+          : previous - 0.16,
+        0,
+        1,
+      ),
+    );
+  }
+
+  const peak = Math.max(...DIRECTIONS.map((direction) => zones[direction]));
+  const resolved = settings.vestLevel === 'auto' ? levelFromIntensity(peak) : settings.vestLevel;
+
   let cutoff = state.vest.cutoff;
   const max = settings.thresholds.vestMaxTempC;
   if (state.vest.temperatureC >= max) cutoff = true;
@@ -169,6 +237,7 @@ export function tick(state: SensorState, settings: Settings): SensorState {
       resolved,
       temperatureC: round1(vestTemp),
       cutoff,
+      zones,
     },
     signal: clamp(4 - Math.round(random(0, 1.2)), 2, 4),
   };

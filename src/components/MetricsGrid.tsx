@@ -4,11 +4,10 @@ import {
   celsius,
   decimal,
   directionWord,
-  heatLevelLabel,
   integer,
   modeLabel,
 } from '../lib/format';
-import { nearestObstacle } from '../lib/simulation';
+import { activeZoneDirections, nearestObstacle } from '../lib/simulation';
 import { Icon, type IconName } from './Icon';
 
 interface Metric {
@@ -43,13 +42,19 @@ function batteryMetric(state: SensorState): Metric {
 }
 
 function vestMetric(state: SensorState, settings: Settings): Metric {
+  const active = activeZoneDirections(state.vest.zones);
+  const zoneText =
+    active.length > 0
+      ? `Zona ${active.map((direction) => directionWord[direction]).join(', ')} attiva`
+      : 'Nessuna zona attiva';
+
   return {
     id: 'vest',
     label: 'Pettorina',
     icon: 'flame',
     value: decimal(state.vest.temperatureC),
     unit: '°C',
-    foot: `${heatLevelLabel[state.vest.resolved]} · limite ${celsius(settings.thresholds.vestMaxTempC)}`,
+    foot: `${zoneText} · limite ${celsius(settings.thresholds.vestMaxTempC)}`,
     tone: state.vest.cutoff ? 'critical' : undefined,
   };
 }

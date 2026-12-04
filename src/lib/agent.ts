@@ -2,12 +2,11 @@ import type { AgentAlert, Direction, SensorState, Settings, Severity } from '../
 import {
   celsiusSpeech,
   directionWord,
-  heatLevelLabel,
   integer,
   metersSpeech,
   percent,
 } from './format';
-import { nearestObstacle } from './simulation';
+import { activeZoneDirections, nearestObstacle } from './simulation';
 
 const DIRECTION_ORDER: Direction[] = ['front', 'left', 'right', 'back'];
 
@@ -32,10 +31,14 @@ export function evaluateAlerts(state: SensorState, settings: Settings): AgentAle
   for (const direction of DIRECTION_ORDER) {
     const distance = state.obstacles[direction];
     if (distance <= thresholds.minObstacleM) {
+      const thermalActive =
+        state.vest.requested === 'auto' && (state.vest.zones[direction] ?? 0) > 0.15;
       alerts.push({
         key: `obstacle:${direction}`,
         severity: obstacleSeverity(distance, thresholds.minObstacleM) === 'critical' ? 'critical' : 'warning',
-        text: `Attenzione: ostacolo ${directionWord[direction]} a ${metersSpeech(distance)}`,
+        text: `Attenzione: ostacolo ${directionWord[direction]} a ${metersSpeech(
+          distance,
+        )}${thermalActive ? ', zona termica attiva' : ''}`,
         direction,
       });
     }
@@ -74,7 +77,7 @@ export function evaluateAlerts(state: SensorState, settings: Settings): AgentAle
     alerts.push({
       key: 'water:cold',
       severity: state.thermal.waterTempC < thresholds.minWaterTempC - 4 ? 'critical' : 'warning',
-      text: `Acqua fredda: ${celsiusSpeech(state.thermal.waterTempC)}, pettorina ${heatLevelLabel[state.vest.resolved].toLowerCase()}`,
+      text: `Acqua a ${celsiusSpeech(state.thermal.waterTempC)}: sotto soglia. Riscaldamento non attivato`,
     });
   }
 
@@ -91,6 +94,13 @@ export function evaluateAlerts(state: SensorState, settings: Settings): AgentAle
 
 export function buildSituationSummary(state: SensorState): string {
   const battery = `Batteria ${percent(state.battery.percent)}.`;
+  const activeZones = activeZoneDirections(state.vest.zones);
+  const zoneText = activeZones.length
+    ? `Zone termiche attive ${activeZones
+        .map((direction) => directionWord[direction])
+        .join(' e ')}.`
+    : '';
+  const details = [zoneText, battery].filter(Boolean).join(' ');
 
   if (state.mode === 'outdoor') {
     const nearest = nearestObstacle(state);
@@ -98,12 +108,12 @@ export function buildSituationSummary(state: SensorState): string {
       state.elevationGainM,
     )} metri. Ostacolo più vicino ${directionWord[nearest.direction]} a ${metersSpeech(
       nearest.distance,
-    )}. ${battery}`;
+    )}. ${details}`;
   }
 
   return `Nuoto libero: ${metersSpeech(state.distanceFromShoreM)} dalla riva, acqua a ${celsiusSpeech(
     state.thermal.waterTempC,
-  )}, pettorina ${heatLevelLabel[state.vest.resolved].toLowerCase()}. ${battery}`;
+  )}. ${details}`;
 }
 
 export function activeAlertText(state: SensorState, settings: Settings): string {

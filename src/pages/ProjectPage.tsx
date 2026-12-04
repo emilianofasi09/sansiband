@@ -15,7 +15,7 @@ const MODULES: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'target',
     title: 'Sensori perimetrali',
-    text: 'Quattro sensori ToF su avanti, sinistra, destra e dietro, con LED direzionali dedicati.',
+    text: 'Quattro sensori ToF su avanti, sinistra, destra e dietro, con LED e zona termica abbinata.',
   },
   {
     icon: 'thermometer',
@@ -30,7 +30,7 @@ const MODULES: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'flame',
     title: 'Pettorina riscaldata',
-    text: 'Neoprene con circuito riscaldante, sonda termica e limite di sicurezza anti-surriscaldamento.',
+    text: 'Neoprene con quattro zone termiche: si scalda solo la zona del pericolo, con limite anti-surriscaldamento.',
   },
 ];
 
@@ -152,7 +152,8 @@ export function ProjectPage() {
             trasforma lo spazio intorno all’atleta in avvisi vocali, vibrazioni e LED direzionali.
           </p>
           <p className="pitch__lead">
-            La pettorina in neoprene si riscalda quando l’acqua è fredda e si ricarica con un
+            La pettorina in neoprene ha quattro zone termiche direzionali: si scalda solo quella del
+            pericolo rilevato, come segnale tattile immediato per chi non vede. Si ricarica con un
             aggancio magnetico, senza connettori da infilare con le mani fredde o bagnate.
           </p>
           <ul className="pitch__stats">

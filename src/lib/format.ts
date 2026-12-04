@@ -42,7 +42,7 @@ export const heatLevelLabel: Record<HeatLevel, string> = {
   low: 'Basso',
   medium: 'Medio',
   high: 'Alto',
-  auto: 'Automatico',
+  auto: 'Pericolo',
 };
 
 export const profileLabel: Record<FeedbackProfile, string> = {

@@ -717,11 +717,12 @@ button {
   display: grid;
   place-items: center;
   min-height: 46px;
-  padding: 0 6px;
+  padding: 0 3px;
   border-radius: 12px;
   border: 1px solid transparent;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
+  letter-spacing: -0.01em;
   font-weight: 650;
   text-align: center;
   cursor: pointer;
@@ -1035,7 +1036,7 @@ input[type='range']::-moz-range-thumb {
   }
 
   .heat-level {
-    font-size: 0.69rem;
+    font-size: 0.62rem;
   }
 }
 

@@ -4,6 +4,7 @@ import { heatTarget } from '../lib/simulation';
 import { HeatLevelPicker } from './HeatLevelPicker';
 import { Icon } from './Icon';
 import { TempGauge } from './TempGauge';
+import { VestZones } from './VestZones';
 import { CardHead } from './ui';
 
 export function VestQuickCard({
@@ -29,7 +30,7 @@ export function VestQuickCard({
           state.vest.cutoff ? (
             <span className="tag tag--critical">Sicurezza</span>
           ) : (
-            <span className="tag tag--accent">{heatLevelLabel[state.vest.resolved]}</span>
+            <span className="tag tag--accent">{heatLevelLabel[state.vest.requested]}</span>
           )
         }
       />
@@ -39,6 +40,8 @@ export function VestQuickCard({
         onChange={onLevelChange}
         groupName="vest-level-quick"
       />
+
+      <VestZones zones={state.vest.zones} />
 
       <TempGauge
         temperature={state.vest.temperatureC}

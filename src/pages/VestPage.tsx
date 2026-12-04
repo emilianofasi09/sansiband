@@ -7,6 +7,7 @@ import { heatTarget } from '../lib/simulation';
 import { HeatLevelPicker } from '../components/HeatLevelPicker';
 import { Icon } from '../components/Icon';
 import { TempGauge } from '../components/TempGauge';
+import { VestZones } from '../components/VestZones';
 import { CardHead } from '../components/ui';
 
 function formatThreshold(value: number, unit: string): string {
@@ -64,7 +65,7 @@ export function VestPage({ sb }: { sb: SensiBand }) {
         </div>
         <div className="page-meta">
           <span className={`tag ${state.vest.cutoff ? 'tag--critical' : 'tag--accent'}`}>
-            {heatLevelLabel[state.vest.resolved]}
+            {heatLevelLabel[settings.vestLevel]}
           </span>
           <span className="page-meta__time">
             <Icon name="flame" size={15} />
@@ -94,10 +95,12 @@ export function VestPage({ sb }: { sb: SensiBand }) {
           />
 
           <p className="hint">
-            <Icon name="info" size={15} />
-            In automatico il livello segue la temperatura dell’acqua: massimo sotto 17 °C, medio
-            sotto 19,5 °C, basso sotto 22 °C.
+            <Icon name="flame" size={15} />
+            Con “Pericolo” si scalda solo la zona in direzione del pericolo rilevato. La temperatura
+            dell’acqua non attiva la pettorina.
           </p>
+
+          <VestZones zones={state.vest.zones} />
 
           <div className="vest-readout">
             <div>
@@ -181,6 +184,13 @@ export function VestPage({ sb }: { sb: SensiBand }) {
           <div>
             <span>Ostacoli</span>
             <strong>≤ {formatThreshold(settings.thresholds.minObstacleM, 'm')}</strong>
+          </div>
+        </div>
+        <div className="safety-item">
+          <Icon name="flame" size={22} />
+          <div>
+            <span>Zona termica</span>
+            <strong>≤ {formatThreshold(settings.thresholds.thermalTriggerM, 'm')}</strong>
           </div>
         </div>
         <div className="safety-item">

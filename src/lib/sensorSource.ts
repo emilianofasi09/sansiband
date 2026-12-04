@@ -5,7 +5,7 @@ import type {
   SensorState,
   Settings,
 } from '../types';
-import { createInitialState, resolveHeatLevel, tick } from './simulation';
+import { createInitialState, levelFromIntensity, tick } from './simulation';
 
 export type SourceStatus = 'connecting' | 'open' | 'closed' | 'error';
 
@@ -100,12 +100,14 @@ export class SimulatedSource {
   }
 
   sync(settings: Settings): void {
+    const peak = Math.max(...Object.values(this.state.vest.zones));
     this.state = {
       ...this.state,
       vest: {
         ...this.state.vest,
         requested: settings.vestLevel,
-        resolved: resolveHeatLevel(settings.vestLevel, this.state.thermal.waterTempC),
+        resolved:
+          settings.vestLevel === 'auto' ? levelFromIntensity(peak) : settings.vestLevel,
       },
     };
     this.emit();
