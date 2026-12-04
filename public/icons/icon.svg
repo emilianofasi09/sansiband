@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SensiBand">
+  <defs>
+    <linearGradient id="sb-line" x1="120" y1="340" x2="392" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6FF4D" />
+      <stop offset="1" stop-color="#4DE3FF" />
+    </linearGradient>
+    <radialGradient id="sb-bg" cx="0.28" cy="0.12" r="1.05">
+      <stop stop-color="#17333F" />
+      <stop offset="0.5" stop-color="#0A111C" />
+      <stop offset="1" stop-color="#05080F" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#sb-bg)" />
+  <path d="M120 336A152 152 0 1 1 392 336" fill="none" stroke="url(#sb-line)" stroke-width="40" stroke-linecap="round" />
+  <circle cx="256" cy="116" r="22" fill="#4DE3FF" />
+  <circle cx="120" cy="336" r="19" fill="#C6FF4D" />
+  <circle cx="392" cy="336" r="19" fill="#C6FF4D" />
+  <rect x="204" y="238" width="104" height="32" rx="16" fill="#C6FF4D" />
+  <circle cx="256" cy="254" r="9" fill="#071018" />
+</svg>
