@@ -1,4 +1,5 @@
 export type Mode = 'outdoor' | 'swim';
+export type ThemeMode = 'light' | 'dark' | 'system';
 export type FeedbackProfile = 'audio' | 'haptic' | 'combined';
 export type HeatLevel = 'off' | 'low' | 'medium' | 'high' | 'auto';
 export type Severity = 'info' | 'warning' | 'critical';
@@ -68,6 +69,7 @@ export interface Thresholds {
 }
 
 export interface Settings {
+  theme: ThemeMode;
   mode: Mode;
   autoMode: boolean;
   profile: FeedbackProfile;

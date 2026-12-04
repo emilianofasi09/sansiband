@@ -1,6 +1,12 @@
-import type { SensorState } from '../types';
+import type { SensorState, ThemeMode } from '../types';
 import { integer } from '../lib/format';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
+
+const THEMES: { id: ThemeMode; label: string; short: string; icon: IconName }[] = [
+  { id: 'light', label: 'Tema chiaro', short: 'Chiaro', icon: 'sun' },
+  { id: 'dark', label: 'Tema scuro', short: 'Scuro', icon: 'moon' },
+  { id: 'system', label: 'Tema automatico dal dispositivo', short: 'Auto', icon: 'device' },
+];
 
 export function BrandMark() {
   return (
@@ -30,10 +36,14 @@ export function TopBar({
   battery,
   canInstall,
   onInstall,
+  theme,
+  onThemeChange,
 }: {
   battery: SensorState['battery'];
   canInstall: boolean;
   onInstall: () => void;
+  theme: ThemeMode;
+  onThemeChange: (theme: ThemeMode) => void;
 }) {
   return (
     <header className="topbar">
@@ -48,6 +58,21 @@ export function TopBar({
       </div>
 
       <div className="topbar__actions">
+        <div className="theme-switch" role="group" aria-label="Tema dell’interfaccia">
+          {THEMES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`theme-switch__btn${theme === item.id ? ' is-active' : ''}`}
+              aria-pressed={theme === item.id}
+              title={item.label}
+              onClick={() => onThemeChange(item.id)}
+            >
+              <Icon name={item.icon} size={17} />
+              <span className="theme-switch__label">{item.short}</span>
+            </button>
+          ))}
+        </div>
         <span className="tag tag--live">Demo live</span>
         <div
           className={`battery-pill${battery.charging ? ' battery-pill--charging' : ''}`}

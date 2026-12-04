@@ -11,6 +11,7 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
+  theme: 'system',
   mode: 'outdoor',
   autoMode: true,
   profile: 'combined',
@@ -81,6 +82,10 @@ function isMode(value: unknown): value is Settings['mode'] {
   return value === 'outdoor' || value === 'swim';
 }
 
+function isTheme(value: unknown): value is Settings['theme'] {
+  return value === 'light' || value === 'dark' || value === 'system';
+}
+
 export function loadSettings(): Settings {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -90,6 +95,7 @@ export function loadSettings(): Settings {
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
+      theme: isTheme(parsed.theme) ? parsed.theme : DEFAULT_SETTINGS.theme,
       mode: isMode(parsed.mode) ? parsed.mode : DEFAULT_SETTINGS.mode,
       thresholds: {
         minObstacleM: Number(thresholds.minObstacleM) || DEFAULT_THRESHOLDS.minObstacleM,

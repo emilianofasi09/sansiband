@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { TabId } from './types';
 import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { useSensiband } from './hooks/useSensiband';
+import { useTheme } from './hooks/useTheme';
 import { MobileTabBar, TabBar } from './components/TabBar';
 import { TopBar } from './components/TopBar';
 import { AdminPage } from './pages/AdminPage';
@@ -13,6 +14,7 @@ import { VestPage } from './pages/VestPage';
 export default function App() {
   const sb = useSensiband();
   const [tab, setTab] = useState<TabId>('dashboard');
+  useTheme(sb.settings.theme);
   const { canInstall, install } = useInstallPrompt();
 
   useEffect(() => {
@@ -28,7 +30,13 @@ export default function App() {
       </a>
 
       <div className="shell">
-        <TopBar battery={sb.state.battery} canInstall={canInstall} onInstall={install} />
+        <TopBar
+          battery={sb.state.battery}
+          canInstall={canInstall}
+          onInstall={install}
+          theme={sb.settings.theme}
+          onThemeChange={(theme) => sb.update('theme', theme)}
+        />
         <TabBar active={tab} onChange={setTab} />
 
         <main id="main" className="main" tabIndex={-1}>

@@ -1,0 +1,143 @@
+/* ---------- Tema chiaro ---------- */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef3fa;
+  --bg-card: #ffffff;
+  --bg-inset: #f2f6fc;
+  --line: rgba(16, 31, 51, 0.14);
+  --line-strong: rgba(16, 31, 51, 0.28);
+  --text: #0a1423;
+  --muted: #41536a;
+  --dim: #5c6e85;
+  --ink-rgb: 16, 31, 51;
+  --accent-text: #3f6a00;
+  --lime: #a8e01f;
+  --lime-deep: #6f9f00;
+  --cyan: #0a7d91;
+  --amber: #a35f00;
+  --red: #c22f42;
+  --green: #0f7a4a;
+  --violet: #5b44c0;
+  --danger-text: var(--red);
+  --amber-text: var(--amber);
+  --shadow: 0 24px 60px -44px rgba(15, 23, 42, 0.45);
+}
+
+:root[data-theme='light'] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1000px 620px at 6% -12%, rgba(10, 125, 145, 0.12), transparent 68%),
+    radial-gradient(840px 520px at 98% -8%, rgba(168, 224, 31, 0.2), transparent 70%),
+    linear-gradient(rgba(16, 31, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 31, 51, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 72px 72px, 72px 72px;
+  background-attachment: fixed;
+}
+
+:root[data-theme='light'] .topbar {
+  background: rgba(248, 251, 255, 0.86);
+}
+
+:root[data-theme='light'] .mobile-tabs {
+  background: rgba(250, 252, 255, 0.96);
+}
+
+:root[data-theme='light'] .mobile-tabs__dot {
+  box-shadow: 0 0 0 2px #fafcff;
+}
+
+:root[data-theme='light'] .camera-view {
+  background-color: #e8eff8;
+  background-image:
+    linear-gradient(rgba(10, 125, 145, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 125, 145, 0.14) 1px, transparent 1px),
+    radial-gradient(120% 100% at 50% 0%, #d9e6f5, #eef4fb 72%);
+}
+
+:root[data-theme='light'] .agent-console {
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 50px rgba(10, 125, 145, 0.06);
+}
+
+:root[data-theme='light'] .admin-state pre {
+  background: var(--bg-inset);
+}
+
+:root[data-theme='light'] .pitch__visual {
+  background: rgba(16, 31, 51, 0.035);
+}
+
+:root[data-theme='light'] .detect__label,
+:root[data-theme='light'] .detect--obstacle .detect__label,
+:root[data-theme='light'] .detect--person .detect__label {
+  color: #ffffff;
+}
+
+:root[data-theme='light'] .zone--on .zone__dir,
+:root[data-theme='light'] .zone--on .zone__value {
+  color: var(--amber);
+}
+
+:root[data-theme='light'] .switch input:not(:checked) + .switch__track {
+  background: rgba(16, 31, 51, 0.16);
+}
+
+:root[data-theme='light'] .switch input:not(:checked) + .switch__track::after {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(16, 31, 51, 0.18);
+}
+
+:root[data-theme='light'] .theme-switch__btn.is-active {
+  color: #16220a;
+}
+
+/* ---------- Selettore tema ---------- */
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(var(--ink-rgb), 0.04);
+}
+
+.theme-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dim);
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.theme-switch__btn:hover {
+  color: var(--text);
+  background: rgba(var(--ink-rgb), 0.07);
+}
+
+.theme-switch__btn.is-active {
+  color: #0b1400;
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+@media (max-width: 1180px) {
+  .theme-switch__label {
+    display: none;
+  }
+
+  .theme-switch__btn {
+    padding: 0 6px;
+  }
+}

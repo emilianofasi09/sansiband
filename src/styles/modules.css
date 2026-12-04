@@ -56,7 +56,7 @@
 .agent-console__tag--out {
   border-color: rgba(201, 255, 77, 0.28);
   background: rgba(201, 255, 77, 0.12);
-  color: var(--lime);
+  color: var(--accent-text);
 }
 
 .caret {
@@ -92,7 +92,7 @@
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.028);
+  background: rgba(var(--ink-rgb), 0.028);
 }
 
 .input-grid span {
@@ -117,7 +117,7 @@
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: rgba(var(--ink-rgb), 0.16) transparent;
 }
 
 .log::-webkit-scrollbar {
@@ -126,7 +126,7 @@
 
 .log::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(var(--ink-rgb), 0.16);
 }
 
 .log__item {
@@ -137,7 +137,7 @@
   padding: 12px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--ink-rgb), 0.025);
 }
 
 .log__item--warning {
@@ -193,7 +193,7 @@
 }
 
 .log__replay:hover {
-  color: var(--lime);
+  color: var(--accent-text);
   border-color: rgba(201, 255, 77, 0.34);
   background: rgba(201, 255, 77, 0.07);
 }
@@ -207,7 +207,7 @@
   align-items: center;
   background:
     radial-gradient(110% 130% at 92% 0%, rgba(77, 227, 255, 0.13), transparent 62%),
-    linear-gradient(158deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 46%),
+    linear-gradient(158deg, rgba(var(--ink-rgb), 0.05), rgba(var(--ink-rgb), 0.012) 46%),
     var(--bg-card);
 }
 
@@ -236,7 +236,7 @@
   padding: 12px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--ink-rgb), 0.03);
 }
 
 .pitch__stats strong {
@@ -244,7 +244,7 @@
   font-size: 1.3rem;
   font-weight: 750;
   letter-spacing: -0.03em;
-  color: var(--lime);
+  color: var(--accent-text);
 }
 
 .pitch__stats span {
@@ -307,7 +307,7 @@
   padding: 16px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--ink-rgb), 0.025);
 }
 
 .module__icon {
@@ -319,7 +319,7 @@
   border-radius: 12px;
   border: 1px solid rgba(201, 255, 77, 0.2);
   background: rgba(201, 255, 77, 0.09);
-  color: var(--lime);
+  color: var(--accent-text);
 }
 
 .module__title {
@@ -345,7 +345,7 @@
   padding: 14px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  background: linear-gradient(160deg, rgba(var(--ink-rgb), 0.04), rgba(var(--ink-rgb), 0.01));
 }
 
 .arch-step::after {
@@ -413,7 +413,7 @@
   font-weight: 750;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: var(--accent-text);
 }
 
 .pitch-list dd {
@@ -465,7 +465,7 @@
 }
 
 .bom tfoot td {
-  color: var(--lime);
+  color: var(--accent-text);
   font-weight: 750;
 }
 
@@ -482,7 +482,7 @@
 .callout > svg {
   flex: none;
   margin-top: 3px;
-  color: var(--lime);
+  color: var(--accent-text);
 }
 
 .callout__title {

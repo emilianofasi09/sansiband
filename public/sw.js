@@ -1,5 +1,5 @@
 /* SensiBand service worker — app shell offline, runtime cache per gli asset. */
-const VERSION = 'sensiband-v1';
+const VERSION = 'sensiband-v2';
 const CORE = `${VERSION}-core`;
 const RUNTIME = `${VERSION}-runtime`;
 

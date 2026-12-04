@@ -4,6 +4,7 @@ import App from './App';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/modules.css';
+import './styles/theme.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Elemento #root non trovato');

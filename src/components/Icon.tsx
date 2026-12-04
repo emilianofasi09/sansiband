@@ -196,6 +196,20 @@ const paths = {
       <path d="M7 15h10" />
     </>
   ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />,
+  device: (
+    <>
+      <rect x="3" y="4" width="13" height="10" rx="2" />
+      <path d="M6.5 20h6M9.5 14v6" />
+      <rect x="17" y="9" width="4.5" height="11" rx="1.6" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;
