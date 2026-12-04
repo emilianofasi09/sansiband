@@ -6,6 +6,7 @@ const TABS: { id: TabId; label: string; icon: IconName }[] = [
   { id: 'vest', label: 'Pettorina', icon: 'vest' },
   { id: 'agent', label: 'Agente AI', icon: 'sparkles' },
   { id: 'project', label: 'Progetto', icon: 'trophy' },
+  { id: 'admin', label: 'Test', icon: 'flask' },
 ];
 
 export function TabBar({

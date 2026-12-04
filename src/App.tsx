@@ -4,6 +4,7 @@ import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { useSensiband } from './hooks/useSensiband';
 import { MobileTabBar, TabBar } from './components/TabBar';
 import { TopBar } from './components/TopBar';
+import { AdminPage } from './pages/AdminPage';
 import { AgentPage } from './pages/AgentPage';
 import { Dashboard } from './pages/Dashboard';
 import { ProjectPage } from './pages/ProjectPage';
@@ -35,6 +36,7 @@ export default function App() {
           {tab === 'vest' ? <VestPage sb={sb} /> : null}
           {tab === 'agent' ? <AgentPage sb={sb} /> : null}
           {tab === 'project' ? <ProjectPage /> : null}
+          {tab === 'admin' ? <AdminPage sb={sb} /> : null}
         </main>
       </div>
 

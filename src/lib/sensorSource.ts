@@ -68,6 +68,7 @@ export class SimulatedSource {
   private timer: ReturnType<typeof setInterval> | null = null;
   private listener: ((state: SensorState) => void) | null = null;
   private state: SensorState;
+  private paused = false;
 
   constructor(mode: Mode, private readonly getSettings: () => Settings) {
     this.state = createInitialState(mode);
@@ -82,6 +83,7 @@ export class SimulatedSource {
     this.listener = listener;
     listener(this.state);
     this.timer = setInterval(() => {
+      if (this.paused) return;
       this.state = tick(this.state, this.getSettings());
       this.emit();
     }, 1000);
@@ -97,6 +99,20 @@ export class SimulatedSource {
     if (this.state.mode === mode) return;
     this.state = { ...this.state, mode, timestamp: Date.now() };
     this.emit();
+  }
+
+  setPaused(paused: boolean): void {
+    this.paused = paused;
+  }
+
+  stepOnce(): void {
+    this.state = tick(this.state, this.getSettings());
+    this.emit();
+  }
+
+  reset(): void {
+    this.state = createInitialState(this.state.mode);
+    this.sync(this.getSettings());
   }
 
   sync(settings: Settings): void {

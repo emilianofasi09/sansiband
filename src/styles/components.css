@@ -1180,3 +1180,112 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- Admin / console di prova ---------- */
+
+.admin-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  border-color: rgba(255, 180, 61, 0.32);
+  background:
+    linear-gradient(140deg, rgba(255, 180, 61, 0.1), rgba(255, 255, 255, 0.012)),
+    var(--bg-card);
+}
+
+.admin-banner > svg {
+  margin-top: 2px;
+  color: var(--amber);
+}
+
+.admin-banner__title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.admin-banner__text {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.admin-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.admin-actions .btn {
+  min-height: 40px;
+}
+
+.admin-hint {
+  font-size: 0.74rem;
+  color: var(--dim);
+}
+
+.card > .field-label {
+  display: block;
+  margin-top: 14px;
+}
+
+.select {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-inset);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.admin-state summary {
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.admin-state pre {
+  margin-top: 10px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #060c16;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.btn--danger {
+  border-color: rgba(255, 107, 120, 0.45);
+  color: #ffc2c7;
+}
+
+.btn--danger:hover {
+  background: rgba(255, 107, 120, 0.12);
+}
+
+@media (max-width: 720px) {
+  .admin-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .admin-banner .tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

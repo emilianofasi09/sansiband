@@ -96,4 +96,4 @@ export interface AlertPulse {
   direction?: Direction;
 }
 
-export type TabId = 'dashboard' | 'vest' | 'agent' | 'project';
+export type TabId = 'dashboard' | 'vest' | 'agent' | 'project' | 'admin';

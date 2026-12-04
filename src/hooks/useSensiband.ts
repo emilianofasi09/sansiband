@@ -25,7 +25,16 @@ function triggerHaptic(severity: Severity): void {
 
 export function useSensiband() {
   const { settings, update, patch, updateThreshold, resetThresholds } = useSettings();
-  const { state, runScenario, toggleMagnetic } = useSensorStream(settings);
+  const {
+    state,
+    runScenario,
+    toggleMagnetic,
+    paused,
+    setPaused,
+    stepOnce,
+    resetState,
+    applyState,
+  } = useSensorStream(settings);
   const speech = useSpeech();
 
   const [log, setLog] = useState<AlertLogEntry[]>(() => [
@@ -116,6 +125,17 @@ export function useSensiband() {
     [speech],
   );
 
+  const pushTestAlert = useCallback(
+    (severity: Severity, text: string) => {
+      emit({ key: `test:${severity}:${Date.now()}`, severity, text }, { force: true });
+    },
+    [emit],
+  );
+
+  const resetCooldowns = useCallback(() => {
+    cooldowns.current.clear();
+  }, []);
+
   return {
     settings,
     state,
@@ -131,6 +151,13 @@ export function useSensiband() {
     toggleMagnetic,
     speakSituation,
     replayAlert,
+    pushTestAlert,
+    resetCooldowns,
+    paused,
+    setPaused,
+    stepOnce,
+    resetState,
+    applyState,
   };
 }
 

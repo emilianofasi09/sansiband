@@ -15,6 +15,7 @@ export function useSensorStream(settings: Settings) {
     () => new SimulatedSource(settings.mode, () => settingsRef.current),
   );
   const [state, setState] = useState<SensorState>(() => source.current);
+  const [paused, setPausedState] = useState(false);
 
   useEffect(() => {
     source.start(setState);
@@ -44,5 +45,37 @@ export function useSensorStream(settings: Settings) {
     source.toggleMagnetic();
   }, [source]);
 
-  return { state, runScenario, toggleMagnetic };
+  const setPaused = useCallback(
+    (value: boolean) => {
+      source.setPaused(value);
+      setPausedState(value);
+    },
+    [source],
+  );
+
+  const stepOnce = useCallback(() => {
+    source.stepOnce();
+  }, [source]);
+
+  const resetState = useCallback(() => {
+    source.reset();
+  }, [source]);
+
+  const applyState = useCallback(
+    (next: SensorState) => {
+      source.apply(next);
+    },
+    [source],
+  );
+
+  return {
+    state,
+    runScenario,
+    toggleMagnetic,
+    paused,
+    setPaused,
+    stepOnce,
+    resetState,
+    applyState,
+  };
 }

@@ -190,6 +190,12 @@ const paths = {
       <path d="M12 11v5.5M12 7.8v.1" />
     </>
   ),
+  flask: (
+    <>
+      <path d="M9 3h6M10 3v6L4.8 18.6A2 2 0 0 0 6.6 21.6h10.8a2 2 0 0 0 1.8-3L14 9V3" />
+      <path d="M7 15h10" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;
