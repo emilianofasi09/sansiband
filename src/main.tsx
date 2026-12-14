@@ -20,7 +20,7 @@ const supportsServiceWorker =
 
 if (supportsServiceWorker && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((error) => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((error) => {
       console.warn('Service worker non registrato:', error);
     });
   });
